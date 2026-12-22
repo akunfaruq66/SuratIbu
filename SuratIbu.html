@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Selamat Hari Ibu — Untuk Mama Tercinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+rel="stylesheet"
+/>
+<style>
+:root {
+--bg-page: #f5efe6;
+--bg-glow: #ede2d2;
+--ivory: #fdfaf5;
+--ivory-warm: #f8f2e8;
+--envelope-body: #e7d8c5;
+--envelope-flap: #dcc8b0;
+--envelope-side: #dfccb6;
+--envelope-front: #e3d2bd;
+--terracotta: #9c6644;
+--terracotta-dark: #7f4f24;
+--sepia-text: #4a3728;
+--sepia-muted: #7a6252;
+--line-soft: rgba(156, 102, 68, 0.28);
+--rose-petal: #d9a59b;
+--sage-leaf: #a8b59e;
+--gold-seal: #b08057;
+--shadow-soft: 0 24px 60px rgba(74, 55, 40, 0.14);
+--shadow-card: 0 18px 40px rgba(74, 55, 40, 0.16);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html,
+body {
+height: 100%;
+}
+
+body {
+font-family: "Plus Jakarta Sans", sans-serif;
+background:
+radial-gradient(circle at 20% 20%, rgba(255, 250, 242, 0.9), transparent 45%),
+radial-gradient(circle at 80% 80%, rgba(217, 165, 155, 0.18), transparent 45%),
+linear-gradient(145deg, var(--bg-page) 0%, var(--bg-glow) 100%);
+color: var(--sepia-text);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 24px 16px;
+overflow-x: hidden;
+}
+
+/* Subtle floating botanical specks */
+.ambient-bg {
+position: fixed;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+z-index: 0;
+}
+
+.ambient-bg::before,
+.ambient-bg::after {
+content: "";
+position: absolute;
+border-radius: 50%;
+filter: blur(55px);
+opacity: 0.45;
+}
+
+.ambient-bg::before {
+width: 340px;
+height: 340px;
+background: #e9c9be;
+top: -80px;
+right: -80px;
+}
+
+.ambient-bg::after {
+width: 380px;
+height: 380px;
+background: #d8c3aa;
+bottom: -110px;
+left: -100px;
+}
+
+.scene-wrapper {
+position: relative;
+z-index: 1;
+width: 100%;
+max-width: 560px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 540px;
+}
+
+.top-caption {
+font-size: 0.72rem;
+letter-spacing: 0.24em;
+text-transform: uppercase;
+color: var(--sepia-muted);
+margin-bottom: 18px;
+text-align: center;
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scene-wrapper.card-ready .top-caption {
+opacity: 0;
+transform: translateY(-8px);
+pointer-events: none;
+}
+
+/* ==================== ENVELOPE STAGE ==================== */
+.envelope-stage {
+position: relative;
+width: min(92vw, 390px);
+height: 255px;
+cursor: pointer;
+perspective: 1400px;
+transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+-webkit-tap-highlight-color: transparent;
+}
+
+.envelope-stage:hover:not(.is-opening) {
+transform: translateY(-5px);
+}
+
+.envelope-stage.is-hidden {
+opacity: 0;
+transform: translateY(48px) scale(0.92);
+pointer-events: none;
+position: absolute;
+}
+
+.envelope-shadow {
+position: absolute;
+inset: auto 18px -20px 18px;
+height: 28px;
+background: radial-gradient(ellipse at center, rgba(74, 55, 40, 0.22), transparent 72%);
+transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.envelope {
+position: relative;
+width: 100%;
+height: 100%;
+border-radius: 8px;
+box-shadow: var(--shadow-soft);
+transform-style: preserve-3d;
+}
+
+.envelope-back {
+position: absolute;
+inset: 0;
+background: linear-gradient(180deg, #dfd0bc 0%, var(--envelope-body) 100%);
+border-radius: 8px;
+z-index: 1;
+}
+
+/* Inner letter peeking out during envelope opening */
+.letter-preview {
+position: absolute;
+left: 5%;
+right: 5%;
+bottom: 8%;
+height: 84%;
+background: var(--ivory);
+border-radius: 6px;
+border: 1px solid rgba(156, 102, 68, 0.2);
+box-shadow: 0 8px 24px rgba(74, 55, 40, 0.14);
+z-index: 2;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+text-align: center;
+transform: translateY(0);
+transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.letter-preview-title {
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-size: 1.55rem;
+color: var(--terracotta-dark);
+margin-bottom: 6px;
+}
+
+.letter-preview-sub {
+font-size: 0.72rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--sepia-muted);
+}
+
+/* Envelope front pockets */
+.envelope-front-left,
+.envelope-front-right,
+.envelope-front-bottom {
+position: absolute;
+inset: 0;
+border-radius: 8px;
+pointer-events: none;
+}
+
+.envelope-front-left {
+background: var(--envelope-side);
+clip-path: polygon(0 0, 52% 52%, 0 100%);
+z-index: 3;
+}
+
+.envelope-front-right {
+background: #d9c4ac;
+clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+z-index: 3;
+}
+
+.envelope-front-bottom {
+background: linear-gradient(180deg, #e5d5c1 0%, #dbc7b0 100%);
+clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+z-index: 4;
+border-bottom: 1px solid rgba(156, 102, 68, 0.18);
+}
+
+/* Top flap */
+.envelope-flap {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 58%;
+background: linear-gradient(180deg, #d7c0a6 0%, var(--envelope-flap) 100%);
+clip-path: polygon(0 0, 100% 0, 50% 100%);
+transform-origin: top center;
+transform: rotateX(0deg);
+transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+z-index: 5;
+backface-visibility: hidden;
+border-top-left-radius: 8px;
+border-top-right-radius: 8px;
+}
+
+.wax-seal {
+position: absolute;
+top: 52%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 58px;
+height: 58px;
+border-radius: 50%;
+background: radial-gradient(circle at 32% 30%, #c8946e 0%, var(--gold-seal) 62%, #8b5d3b 100%);
+box-shadow:
+0 6px 16px rgba(74, 55, 40, 0.28),
+inset 0 2px 4px rgba(255, 240, 224, 0.35),
+inset 0 -3px 6px rgba(74, 55, 40, 0.28);
+z-index: 6;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fdf6ec;
+font-family: "Cormorant Garamond", serif;
+font-size: 1.3rem;
+transition: opacity 0.35s ease, transform 0.4s ease;
+}
+
+.wax-seal::after {
+content: "";
+position: absolute;
+inset: 5px;
+border-radius: 50%;
+border: 1px solid rgba(253, 246, 236, 0.38);
+}
+
+.open-hint {
+margin-top: 26px;
+font-size: 0.85rem;
+color: var(--sepia-muted);
+letter-spacing: 0.04em;
+display: flex;
+align-items: center;
+gap: 8px;
+animation: gentlePulse 2.4s ease-in-out infinite;
+transition: opacity 0.4s ease;
+}
+
+.scene-wrapper.is-opening .open-hint,
+.scene-wrapper.card-ready .open-hint {
+opacity: 0;
+pointer-events: none;
+}
+
+@keyframes gentlePulse {
+0%, 100% { opacity: 0.6; transform: translateY(0); }
+50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* Opening State */
+.envelope-stage.is-opening .envelope-flap {
+transform: rotateX(178deg);
+z-index: 1;
+}
+
+.envelope-stage.is-opening .wax-seal {
+opacity: 0;
+transform: translate(-50%, -50%) scale(0.7);
+}
+
+.envelope-stage.is-opening .letter-preview {
+transform: translateY(-68%);
+}
+
+/* ==================== BOOK / CARD STAGE ==================== */
+.card-stage {
+width: 100%;
+max-width: 470px;
+display: none;
+flex-direction: column;
+align-items: center;
+opacity: 0;
+transform: translateY(36px) scale(0.96);
+transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+perspective: 1800px;
+}
+
+.card-stage.is-visible {
+display: flex;
+}
+
+.card-stage.is-active {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+
+.book-container {
+position: relative;
+width: 100%;
+min-height: 540px;
+border-radius: 12px;
+transform-style: preserve-3d;
+}
+
+.page-sheet {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+border-radius: 12px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 46px 38px 34px;
+box-shadow: var(--shadow-card);
+border: 1px solid rgba(156, 102, 68, 0.2);
+backface-visibility: hidden;
+}
+
+/* Delicate floral corner SVGs */
+.floral-corner {
+position: absolute;
+width: 112px;
+height: 112px;
+pointer-events: none;
+opacity: 0.78;
+z-index: 0;
+}
+
+.floral-tl {
+top: 0;
+left: 0;
+}
+
+.floral-tr {
+top: 0;
+right: 0;
+transform: scaleX(-1);
+}
+
+.floral-bl {
+bottom: 0;
+left: 0;
+transform: scaleY(-1);
+}
+
+.floral-br {
+bottom: 0;
+right: 0;
+transform: scale(-1, -1);
+}
+
+.page-inner-border {
+position: absolute;
+inset: 14px;
+border: 1px solid rgba(156, 102, 68, 0.2);
+border-radius: 7px;
+pointer-events: none;
+z-index: 0;
+}
+
+.page-content {
+position: relative;
+z-index: 2;
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+/* PAGE 1 (Front Cover / Card 1) */
+.page-one {
+background:
+radial-gradient(circle at top left, rgba(217, 165, 155, 0.12), transparent 45%),
+radial-gradient(circle at bottom right, rgba(168, 181, 158, 0.14), transparent 45%),
+var(--ivory);
+z-index: 3;
+transform-origin: bottom right;
+transition: transform 0.9s ease;
+}
+
+.page-one .page-content {
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 18px 10px 8px;
+}
+
+.date-tag {
+font-size: 0.68rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--terracotta);
+margin-bottom: 18px;
+font-weight: 500;
+}
+
+.title-main {
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-weight: 500;
+font-size: clamp(2.5rem, 6.5vw, 3.2rem);
+line-height: 1.12;
+color: var(--terracotta-dark);
+margin-bottom: 20px;
+}
+
+.divider-line {
+width: 72px;
+height: 1px;
+background: var(--terracotta);
+opacity: 0.55;
+margin: 0 auto 22px;
+}
+
+.short-message {
+font-family: "Plus Jakarta Sans", sans-serif;
+font-size: 0.98rem;
+line-height: 1.75;
+font-weight: 300;
+color: var(--sepia-text);
+max-width: 310px;
+margin: 0 auto 34px;
+}
+
+.sender-block {
+margin-top: 6px;
+}
+
+.sender-label {
+font-size: 0.68rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--sepia-muted);
+margin-bottom: 6px;
+}
+
+.sender-name {
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-size: 1.38rem;
+font-weight: 500;
+color: var(--terracotta-dark);
+}
+
+/* PAGE 2 (Inside Message / Card 2) */
+.page-two {
+background:
+radial-gradient(circle at top right, rgba(217, 165, 155, 0.14), transparent 48%),
+radial-gradient(circle at bottom left, rgba(208, 179, 146, 0.16), transparent 50%),
+var(--ivory-warm);
+z-index: 2;
+transform: scale(0.985);
+opacity: 0.95;
+transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.book-container.is-flipped .page-two {
+transform: scale(1);
+opacity: 1;
+z-index: 4;
+}
+
+.page-two .page-content {
+justify-content: center;
+text-align: left;
+padding: 6px 4px;
+}
+
+.salutation {
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-size: 1.85rem;
+font-weight: 500;
+color: var(--terracotta-dark);
+margin-bottom: 18px;
+}
+
+.letter-body p {
+font-size: 0.91rem;
+line-height: 1.72;
+font-weight: 400;
+color: var(--sepia-text);
+margin-bottom: 14px;
+}
+
+.letter-closing {
+margin-top: 18px;
+padding-top: 14px;
+border-top: 1px solid var(--line-soft);
+text-align: right;
+}
+
+.closing-label {
+font-size: 0.85rem;
+color: var(--sepia-muted);
+margin-bottom: 4px;
+}
+
+.closing-name {
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-size: 1.32rem;
+font-weight: 600;
+color: var(--terracotta-dark);
+}
+
+/* ==================== PHYSICAL PAGE-FLIP ANIMATION ==================== /
+/ Forward flip: corner lifts from bottom-right upward, then folds left */
+.page-one.flipping-out {
+animation: pageFlipFromBottomRight 1.15s cubic-bezier(0.42, 0, 0.22, 1) forwards;
+z-index: 6;
+pointer-events: none;
+}
+
+@keyframes pageFlipFromBottomRight {
+0% {
+transform-origin: bottom right;
+transform: translate(0, 0) rotateZ(0deg) rotateY(0deg);
+box-shadow: var(--shadow-card);
+opacity: 1;
+}
+38% {
+transform-origin: bottom left;
+transform: translate(-18px, -46px) rotateZ(-7deg) rotateY(-28deg);
+box-shadow: -18px 28px 46px rgba(74, 55, 40, 0.22);
+opacity: 1;
+}
+100% {
+transform-origin: left center;
+transform: translate(-120%, -18px) rotateZ(-14deg) rotateY(-120deg);
+box-shadow: -30px 24px 50px rgba(74, 55, 40, 0.08);
+opacity: 0;
+}
+}
+
+/* Reverse flip back to Page 1 */
+.page-one.flipping-in {
+animation: pageFlipBackToFront 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+z-index: 6;
+}
+
+@keyframes pageFlipBackToFront {
+0% {
+transform-origin: left center;
+transform: translate(-120%, -18px) rotateZ(-14deg) rotateY(-120deg);
+opacity: 0;
+}
+55% {
+transform-origin: bottom left;
+transform: translate(-14px, -32px) rotateZ(-5deg) rotateY(-22deg);
+opacity: 1;
+}
+100% {
+transform-origin: bottom right;
+transform: translate(0, 0) rotateZ(0deg) rotateY(0deg);
+opacity: 1;
+}
+}
+
+/* ==================== INTERACTIVE BUTTONS ==================== */
+.card-footer-action {
+position: relative;
+z-index: 3;
+display: flex;
+align-items: center;
+justify-content: flex-end;
+padding-top: 10px;
+}
+
+.card-footer-action.between {
+justify-content: space-between;
+}
+
+.btn-press {
+appearance: none;
+border: 1px solid rgba(156, 102, 68, 0.45);
+background: linear-gradient(180deg, #fffcf7 0%, #f3e8da 100%);
+color: var(--terracotta-dark);
+font-family: "Plus Jakarta Sans", sans-serif;
+font-size: 0.78rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: lowercase;
+padding: 10px 22px;
+border-radius: 999px;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+box-shadow: 0 6px 16px rgba(127, 79, 36, 0.12);
+transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-press:hover {
+transform: translateY(-2px);
+background: linear-gradient(180deg, #9c6644 0%, #7f4f24 100%);
+color: #fdfaf5;
+box-shadow: 0 10px 22px rgba(127, 79, 36, 0.22);
+}
+
+.btn-press:active {
+transform: translateY(0) scale(0.97);
+}
+
+.btn-secondary {
+background: transparent;
+border: 1px solid rgba(156, 102, 68, 0.3);
+color: var(--sepia-muted);
+font-size: 0.75rem;
+letter-spacing: 0.08em;
+padding: 8px 16px;
+border-radius: 999px;
+cursor: pointer;
+transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+color: var(--terracotta-dark);
+border-color: var(--terracotta);
+background: rgba(156, 102, 68, 0.07);
+}
+
+/* Subtle corner curl cue near bottom right on page 1 */
+.corner-cue {
+position: absolute;
+right: 0;
+bottom: 0;
+width: 34px;
+height: 34px;
+background: linear-gradient(135deg, transparent 48%, rgba(156, 102, 68, 0.16) 50%, #e9dbc8 100%);
+border-top-left-radius: 8px;
+pointer-events: none;
+z-index: 3;
+}
+
+@media (max-width: 520px) {
+.book-container {
+min-height: 575px;
+}
+
+.page-sheet {
+padding: 36px 26px 28px;
+}
+
+.floral-corner {
+width: 86px;
+height: 86px;
+}
+
+.letter-body p {
+font-size: 0.87rem;
+line-height: 1.66;
+}
+
+.salutation {
+font-size: 1.65rem;
+}
+}
+</style>
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true"></div>
+
+<main class="scene-wrapper" id="sceneWrapper">
+<p class="top-caption">Hari Ibu • 22 Desember 2026</p>
+
+<!-- STAGE 1: ENVELOPE -->
+<div
+class="envelope-stage"
+id="envelopeStage"
+role="button"
+tabindex="0"
+aria-label="Klik untuk membuka amplop kartu ucapan Hari Ibu"
+>
+<div class="envelope-shadow"></div>
+<div class="envelope">
+<div class="envelope-back"></div>
+
+<div class="letter-preview">
+<div class="letter-preview-title">Selamat Hari Ibu</div>
+<div class="letter-preview-sub">Untuk Mama Tercinta</div>
+</div>
+
+<div class="envelope-front-left"></div>
+<div class="envelope-front-right"></div>
+<div class="envelope-front-bottom"></div>
+<div class="envelope-flap"></div>
+<div class="wax-seal" aria-hidden="true">❤</div>
+</div>
+</div>
+<div class="open-hint" id="openHint">
+<span>Ketuk amplop untuk membuka surat</span>
+</div>
+
+<!-- STAGE 2: TWO-PAGE FLIP CARD -->
+<section class="card-stage" id="cardStage" aria-live="polite">
+<div class="book-container" id="bookContainer">
+<!-- PAGE 2 (Underneath, revealed after Page 1 flips) -->
+<article class="page-sheet page-two" aria-label="Halaman 2 pesan Hari Ibu">
+<div class="page-inner-border"></div>
+
+<!-- Corner Floral Ornaments -->
+<svg class="floral-corner floral-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M12 88C24 60 40 38 78 20" stroke="#a8b59e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M22 62C12 52 14 38 26 36C32 46 28 56 22 62Z" fill="#a8b59e" fill-opacity="0.5"/>
+<path d="M44 38C44 26 54 18 64 24C60 34 52 38 44 38Z" fill="#a8b59e" fill-opacity="0.45"/>
+<circle cx="30" cy="30" r="8" fill="#d9a59b" fill-opacity="0.55"/>
+<circle cx="30" cy="30" r="3" fill="#fdfaf5"/>
+<circle cx="52" cy="24" r="5" fill="#e5c3b5" fill-opacity="0.65"/>
+<circle cx="18" cy="48" r="4.5" fill="#e5c3b5" fill-opacity="0.6"/>
+</svg>
+
+<svg class="floral-corner floral-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M12 88C24 60 40 38 78 20" stroke="#a8b59e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M22 62C12 52 14 38 26 36C32 46 28 56 22 62Z" fill="#a8b59e" fill-opacity="0.5"/>
+<circle cx="30" cy="30" r="8" fill="#d9a59b" fill-opacity="0.5"/>
+<circle cx="30" cy="30" r="3" fill="#fdfaf5"/>
+</svg>
+
+<div class="page-content">
+<h2 class="salutation">Untuk mama tersayang,</h2>
+
+<div class="letter-body">
+<p>
+Ma, terima kasih sudah menjadi mama yang paling hangat dan penuh kasih sayang. Setiap pagi, doa mama selalu menemani langkah faruq.
+</p>
+<p>
+[Maaf ma, kalau faruq banyak buat salah. Dan maaf juga ma, faruq baru bisa kasih surat ini ke mama, belum bisa kasih apa apa ke mama seperti kakak kakak faruq. Sehat selalu ma, jaga kesehatan, lihat faruq sampai sukses ya ma. ]
+</p>
+<p>
+Semoga umur mama dipanjangkan hingga melihat cucu dari anak anak mama ya ma.
+</p>
+</div>
+
+<div class="letter-closing">
+<div class="closing-label">Dengan cinta,</div>
+<div class="closing-name">[Faruq Ghudzamir Husni]</div>
+</div>
+</div>
+
+<div class="card-footer-action between">
+<button type="button" class="btn-secondary" id="btnBack">
+← Kembali
+</button>
+<button type="button" class="btn-secondary" id="btnReset">
+Tutup Amplop
+</button>
+</div>
+</article>
+
+<!-- PAGE 1 (Front cover) -->
+<article class="page-sheet page-one" id="pageOne" aria-label="Halaman 1 sampul kartu Hari Ibu">
+<div class="page-inner-border"></div>
+
+<!-- Corner Floral Ornaments -->
+<svg class="floral-corner floral-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M10 92C22 62 42 36 82 18" stroke="#a8b59e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M22 64C10 54 12 38 26 36C32 48 28 58 22 64Z" fill="#a8b59e" fill-opacity="0.52"/>
+<path d="M46 38C46 24 58 16 68 24C64 34 54 38 46 38Z" fill="#a8b59e" fill-opacity="0.45"/>
+<circle cx="32" cy="30" r="9" fill="#d9a59b" fill-opacity="0.6"/>
+<circle cx="32" cy="30" r="3.2" fill="#fdfaf5"/>
+<circle cx="56" cy="22" r="5" fill="#e5c3b5" fill-opacity="0.68"/>
+<circle cx="20" cy="48" r="4.5" fill="#e5c3b5" fill-opacity="0.6"/>
+</svg>
+
+<svg class="floral-corner floral-tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M10 92C22 62 42 36 82 18" stroke="#a8b59e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M22 64C10 54 12 38 26 36C32 48 28 58 22 64Z" fill="#a8b59e" fill-opacity="0.45"/>
+<circle cx="32" cy="30" r="8" fill="#d9a59b" fill-opacity="0.52"/>
+<circle cx="32" cy="30" r="2.8" fill="#fdfaf5"/>
+</svg>
+
+<svg class="floral-corner floral-bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M10 92C22 62 42 36 82 18" stroke="#a8b59e" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="30" cy="32" r="7.5" fill="#d9a59b" fill-opacity="0.48"/>
+<circle cx="30" cy="32" r="2.5" fill="#fdfaf5"/>
+</svg>
+
+<div class="page-content">
+<div class="date-tag">22 Desember 2026</div>
+<h1 class="title-main">Selamat Hari Ibu</h1>
+<div class="divider-line"></div>
+<p class="short-message">
+Terima kasih atas doa, pelukan hangat, dan kasih sayang mama.
+</p>
+<div class="sender-block">
+<div class="sender-label">DENGAN CINTA</div>
+<div class="sender-name">Faruq Ghudzamir Husni</div>
+</div>
+</div>
+
+<div class="card-footer-action">
+<button type="button" class="btn-press" id="btnFlip">
+<span>press it</span>
+<span aria-hidden="true">↗</span>
+</button>
+</div>
+
+<div class="corner-cue" aria-hidden="true"></div>
+</article>
+</div>
+</section>
+</main>
+
+<script>
+const sceneWrapper = document.getElementById("sceneWrapper");
+const envelopeStage = document.getElementById("envelopeStage");
+const cardStage = document.getElementById("cardStage");
+const bookContainer = document.getElementById("bookContainer");
+const pageOne = document.getElementById("pageOne");
+const btnFlip = document.getElementById("btnFlip");
+const btnBack = document.getElementById("btnBack");
+const btnReset = document.getElementById("btnReset");
+
+let isEnvelopeOpened = false;
+let isAnimatingFlip = false;
+
+function openEnvelope() {
+if (isEnvelopeOpened) return;
+isEnvelopeOpened = true;
+
+sceneWrapper.classList.add("is-opening");
+envelopeStage.classList.add("is-opening");
+
+// After flap opens and letter slides up, reveal the full interactive card
+setTimeout(() => {
+envelopeStage.classList.add("is-hidden");
+sceneWrapper.classList.add("card-ready");
+cardStage.classList.add("is-visible");
+
+requestAnimationFrame(() => {
+requestAnimationFrame(() => {
+cardStage.classList.add("is-active");
+});
+});
+}, 1350);
+}
+
+envelopeStage.addEventListener("click", openEnvelope);
+envelopeStage.addEventListener("keydown", (event) => {
+if (event.key === "Enter" || event.key === " ") {
+event.preventDefault();
+openEnvelope();
+}
+});
+
+// Flip Page 1 -> Page 2 (from bottom-right upward then sliding left)
+btnFlip.addEventListener("click", () => {
+if (isAnimatingFlip) return;
+isAnimatingFlip = true;
+
+pageOne.classList.remove("flipping-in");
+void pageOne.offsetWidth; // trigger reflow for smooth restart
+pageOne.classList.add("flipping-out");
+bookContainer.classList.add("is-flipped");
+
+setTimeout(() => {
+isAnimatingFlip = false;
+}, 1150);
+});
+
+// Flip Back Page 2 -> Page 1
+btnBack.addEventListener("click", () => {
+if (isAnimatingFlip) return;
+isAnimatingFlip = true;
+
+pageOne.classList.remove("flipping-out");
+void pageOne.offsetWidth;
+pageOne.classList.add("flipping-in");
+bookContainer.classList.remove("is-flipped");
+
+setTimeout(() => {
+pageOne.classList.remove("flipping-in");
+isAnimatingFlip = false;
+}, 1050);
+});
+
+// Close card & reset back to envelope
+btnReset.addEventListener("click", () => {
+cardStage.classList.remove("is-active");
+
+setTimeout(() => {
+cardStage.classList.remove("is-visible");
+pageOne.classList.remove("flipping-out", "flipping-in");
+bookContainer.classList.remove("is-flipped");
+
+envelopeStage.classList.remove("is-hidden", "is-opening");
+sceneWrapper.classList.remove("card-ready", "is-opening");
+isEnvelopeOpened = false;
+isAnimatingFlip = false;
+}, 650);
+});
+</script>
+</body>
+</html>
